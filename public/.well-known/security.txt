@@ -1,0 +1,4 @@
+Contact: https://github.com/ManoelVictorD/latest-que-mata/security/advisories/new
+Expires: 2027-06-21T00:00:00.000Z
+Preferred-Languages: pt-BR, en
+Canonical: https://manoelvictord.github.io/latest-que-mata/.well-known/security.txt

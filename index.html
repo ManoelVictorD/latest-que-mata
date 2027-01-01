@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Latest Que Mata: a tag latest que entregava a versão maliciosa</title>
+<meta name="description" content="Automação local que cruza package.json e lockfiles com os dois nomes cuja tag latest apontava para versão maliciosa em 27/12/2026, com substituto mantido e fixação exata, sem executar pacote.">
+<meta name="theme-color" content="#24351f">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Latest Que Mata: a tag latest que entregava a versão maliciosa">
+<meta property="og:description" content="Varredura local de faixas e lockfiles contra a latest maliciosa, sem executar pacote algum, com substituto mantido e roteiro-lista de resposta.">
+<meta property="og:url" content="https://manoelvictord.github.io/latest-que-mata/">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://manoelvictord.github.io/latest-que-mata/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Latest Que Mata", "url": "https://manoelvictord.github.io/latest-que-mata/", "description": "Automação local contra a latest maliciosa de dois pacotes React Native, com substituto mantido e roteiro-lista de resposta.", "inLanguage": "pt-BR", "applicationCategory": "SecurityApplication", "operatingSystem": "Web", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "BRL"}}</script>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'; worker-src 'self'">
+<link rel="manifest" href="public/manifest.webmanifest">
+<link rel="icon" href="public/icons/icon-192.png">
+<link rel="stylesheet" href="src/styles.css">
+</head>
+<body>
+<a class="saltar" href="#ferramenta">Pular para a ferramenta</a>
+<div class="folha">
+<aside class="cabecalho" tabindex="0" aria-label="Manifesto e nota-caso que motiva a ferramenta">
+  <p class="etiqueta-topo">Automação local · IA Aplicada · Cybersecurity</p>
+  <h1>Latest Que Mata</h1>
+  <p class="resumo-caso">Remover o pacote ajudante não basta quando a tag latest continua entregando a versão maliciosa a quem instala hoje. Cole o package.json ou o lockfile: a varredura lê como texto, não executa pacote algum e não busca URL alguma.</p>
+  <div class="quadro-faixas">
+    <table>
+      <caption>Os dois nomes vigiados, estado da tag em 27/12/2026</caption>
+      <thead><tr><th scope="col">Nome antigo</th><th scope="col">latest em 27/12/2026</th><th scope="col">Última segura</th><th scope="col">Substituto mantido</th></tr></thead>
+      <tbody>
+        <tr><td>react-native-international-phone-number</td><td>0.12.3 maliciosa</td><td>0.11.7</td><td>rn-international-phone-number</td></tr>
+        <tr><td>react-native-country-select</td><td>0.4.2 maliciosa</td><td>0.4.0</td><td>rn-country-select</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="nota-caso"><strong>Caso que motiva a ferramenta:</strong> em 27/12/2026 a tag latest de react-native-international-phone-number apontava para 0.12.3 e a de react-native-country-select para 0.4.2, versões maliciosas, com cerca de 32 mil e 20 mil downloads entre 20 e 26/12/2026 (Kodem, atualizado em 30/12/2026, citando StepSecurity). Confira o aviso original antes de agir.</p>
+</header>
+
+<main id="ferramenta" class="bancada">
+  <section aria-labelledby="titulo-entrada" class="etapa">
+    <h2 id="titulo-entrada"><span class="numero-etapa">Passo 1</span> Cole o material para varrer</h2>
+    <p class="orientacao">Aceita <code>package.json</code>, <code>package-lock.json</code>, <code>yarn.lock</code> e HTML. Tudo e lido como texto: nenhum pacote e executado e nenhuma URL e buscada. A politica de seguranca da pagina bloqueia qualquer conexao de rede.</p>
+    <div class="atalhos" role="group" aria-label="Exemplos prontos">
+      <button type="button" data-exemplo="vulneravel">Exemplo: faixa que resolve para a latest</button>
+      <button type="button" data-exemplo="seguro">Exemplo: substitutos mantidos</button>
+      <button type="button" data-exemplo="lockfile">Exemplo: lockfile com versão maliciosa</button>
+    </div>
+    <label class="rotulo" for="entrada">package.json ou lockfile</label>
+    <textarea id="entrada" rows="15" spellcheck="false" placeholder="{ &quot;dependencies&quot;: { ... } }"></textarea>
+    <div class="campos-lado">
+      <div>
+        <label class="rotulo" for="sw-conhecidos">Service workers conhecidos (um caminho por linha)</label>
+        <textarea id="sw-conhecidos" rows="3" spellcheck="false" placeholder="/sw.js"></textarea>
+      </div>
+      <div>
+        <label class="rotulo" for="hosts-confiaveis">Hosts declarados confiáveis (um por linha)</label>
+        <textarea id="hosts-confiaveis" rows="3" spellcheck="false" placeholder="cdn.da-empresa.example"></textarea>
+      </div>
+    </div>
+    <div class="comandos">
+      <button type="button" id="analisar" class="primario">Varrer agora</button>
+      <label class="arquivo">Abrir arquivo<input type="file" id="arquivo" accept=".html,.json,.txt,.lock,.js,text/plain,application/json,text/html"></label>
+      <button type="button" id="limpar">Limpar</button>
+    </div>
+    <p id="estado" class="estado" role="status" aria-live="polite">Estado: aguardando entrada. Nenhum dado foi enviado a lugar algum.</p>
+    <details class="regras-lista">
+      <summary>O que as regras-lista L e C01 a C16 procuram</summary>
+      <ul>
+        <li><strong>L01 em diante</strong> os dois nomes cuja latest era maliciosa em 27/12/2026, com substituto mantido e fixação exata por achado.</li>
+        <li><strong>C01 a C04</strong> carga externa sem integridade, sem versão fixada, com hash fraco ou sem crossorigin.</li>
+        <li><strong>C05 e C06</strong> service worker externo, desconhecido ou com sinal de proxy.</li>
+        <li><strong>C07, C08, C15 e C16</strong> pacote sem integridade, resolvido por espelho de CDN ou sem fixação.</li>
+        <li><strong>C09</strong> combinação carga de CDN mais service worker desconhecido, o padrão da campanha conhecida.</li>
+        <li><strong>C10 a C14</strong> execução dinâmica inline, CSP frouxa ou ausente, escopo amplo e importmap sem conferência.</li>
+      </ul>
+    </details>
+  </section>
+
+  <section aria-labelledby="titulo-resultado" aria-busy="false" id="resultado" class="etapa">
+    <h2 id="titulo-resultado"><span class="numero-etapa">Passo 2</span> Manifesto, achados-lista e roteiro-lista</h2>
+    <div id="vazio" class="sem-resultado">
+      <p><strong>Nenhuma varredura ainda.</strong></p>
+      <p>Use um exemplo pronto ou cole o seu material. O resultado lista os achados-lista por severidade, o substituto mantido de cada nome antigo e o roteiro-lista de resposta na ordem de execucao.</p>
+    </div>
+    <div id="painel" hidden>
+      <div class="placar">
+        <div class="nota" aria-label="Nota da varredura"><span id="nota-numero">-</span><small>/100</small></div>
+        <div>
+          <p id="classificacao" class="veredito-nota"></p>
+          <p id="resumo" class="resumo-nota"></p>
+          <div class="medidor" aria-hidden="true"><span id="barra-preenchida"></span></div>
+        </div>
+      </div>
+      <h3>Inventario do material (nada executado, nada buscado)</h3>
+      <ul id="inventario" class="inventario-lista"></ul>
+      <h3>Achados</h3>
+      <ul id="achados" class="achados-lista"></ul>
+      <h3>Roteiro de resposta</h3>
+      <p class="orientacao">Marque cada numero-etapa ao concluir. O progresso-roteiro fica só nesta página.</p>
+      <ol id="roteiro" class="roteiro-lista"></ol>
+      <p id="progresso" class="progresso-roteiro" role="status"></p>
+      <div class="comandos">
+        <button type="button" id="baixar" class="primario">Baixar relatório em Markdown</button>
+        <button type="button" id="copiar">Copiar relatório</button>
+      </div>
+    </div>
+  </section>
+  <footer class="fecho">
+    <p><strong>Limite honesto:</strong> o estado da tag é o conferido em 27/12/2026, não ao vivo, e a varredura não prova que a máquina esteja limpa. Se versão maliciosa instalou, rotacione senhas, tokens e chaves alcançáveis e considere reinstalar o sistema, conforme as fontes. Codigo aberto MIT, zero dependencia de runtime, CLI incluida.</p>
+    <p>Latest Que Mata · projeto de portfolio de Manoel Victor Duarte · <a href="https://github.com/ManoelVictorD/latest-que-mata">código no GitHub</a></p>
+  </footer>
+</main>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,27 @@
+{
+  "name": "latest-que-mata",
+  "version": "1.0.0",
+  "description": "Automacao local que cruza package.json e lockfiles com os dois nomes cuja tag latest apontava para versao maliciosa em 27/12/2026, aponta faixa que resolve para o veneno, substituto mantido e fixacao exata, sem executar pacote.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Manoel Victor Duarte",
+  "bin": {
+    "latest-que-mata": "bin/latest-que-mata.mjs"
+  },
+  "scripts": {
+    "design-lint": "node scripts/design-lint.mjs",
+    "test": "node --test tests/auditor.test.js tests/ui.test.js tests/a132-qualidade.test.js tests/tabela-decisao-esp14.test.js tests/latest.test.js",
+    "check": "node scripts/check.mjs",
+    "fuzz": "node scripts/fuzz.mjs",
+    "mutation": "node scripts/mutation.mjs",
+    "coverage": "node --experimental-test-coverage --test-coverage-lines=95 --test-coverage-branches=85 --test-coverage-functions=90 --test tests/auditor.test.js tests/ui.test.js tests/a132-qualidade.test.js tests/tabela-decisao-esp14.test.js tests/latest.test.js",
+    "gate-visual": "node scripts/gate-visual.mjs",
+    "lint": "node scripts/lint.mjs",
+    "typecheck": "node scripts/typecheck.mjs",
+    "perf-budget": "node scripts/perf-budget.mjs",
+    "console-check": "node scripts/console-check.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
